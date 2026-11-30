@@ -8,14 +8,14 @@ I would like to manage the amount of time I spend listening to music, or visuali
 
 ## How It Works
 
-When the program is run it will ask the user to input the amount of minutes they have listened to music in a week timespan, the amount of minutes coming from the user's music listening platform of choice. Then once the input is properly validated, it will continue to calculating the percent of that week spent listening to music. Then writing this information to a text file. After that, the text file is read and a graph is created based on the user's saved data and the information calculated is displayed.
+When the program is run it will display a menu to the user where they can choose to view the data inputted so far, the statistics calculated from the data, or add to the weekly music listening data. If adding, it will ask the user to input a date in m/d/y format and will only allow for the Monday of any given week to be allowed as a valid input. Then it will ask how many minutes the user listened to music that week, and then the data of that week will be stored in a String value kept in the weeks.txt file. The data is written and read from this text file.
 
 ![System diagram](flowchart.drawio.png)
 
 ## Tech Stack
 
 - **Language:** Java.
-- **Libraries:** time, JFreeChart.
+- **Libraries:** time, BufferedReader, PrintWriter, FileReader, FileWriter, ArrayList.
 - **External tools:** Spotify, VS Code.
 
 ## Roadmap
