@@ -1,4 +1,5 @@
 package ListeningTimeCalculator;
+
 import java.time.*;
 
 /**
@@ -7,7 +8,7 @@ import java.time.*;
  * ListeningTimeCalculator class
  * 
  * @author Ethan Perkins
- * @version 0.1 - Nov 16, 2026
+ * @version 1.0 - Nov 29, 2026
  */
 
 public class ListenWeek {
@@ -33,7 +34,7 @@ public class ListenWeek {
 
     /**
      * Creates a Week object without defining the amount of minutes
-     * listened to music that week, sets minutesListened to -1.
+     * listened to music that week, sets minutesListened to 0.
      * 
      * @param year year of the start of the week
      * @param month month of the start of the week
@@ -43,7 +44,45 @@ public class ListenWeek {
     public ListenWeek(int year, int month, int day) throws InvalidDayException {
         isMonday(LocalDate.of(year, month, day));
         this.weekStart = LocalDate.of(year, month, day);
-        minutesListened = -1;
+        minutesListened = 0;
+    }
+
+    /**
+     * Creates a Week object with the format output by the toString()
+     * method.
+     * 
+     * @param weekString toString() format of the week date
+     * @throws InvalidDayException errors if starting day is not Monday
+     * or Integer parsing error
+     */
+    public ListenWeek(String weekString) throws InvalidDayException {
+        if (weekString.contains(" - ")) {
+            try {
+                String[] stringArray = weekString.split(" - ");
+                
+                String[] weekArray = stringArray[0].split("/");
+                int year = Integer.parseInt(weekArray[2]);
+                int month = Integer.parseInt(weekArray[0]);
+                int day = Integer.parseInt(weekArray[1]);
+                isMonday(LocalDate.of(year, month, day));
+                this.weekStart = LocalDate.of(year, month, day);
+                this.minutesListened = Integer.parseInt(stringArray[1]);
+            } catch (Exception e) {
+                throw new InvalidDayException();
+            }
+        } else {
+            try {
+                String[] weekArray = weekString.split("/");
+                int year = Integer.parseInt(weekArray[2]);
+                int month = Integer.parseInt(weekArray[0]);
+                int day = Integer.parseInt(weekArray[1]);
+                isMonday(LocalDate.of(year, month, day));
+                this.weekStart = LocalDate.of(year, month, day);
+                minutesListened = 0;
+            } catch (Exception e) {
+                throw new InvalidDayException();
+            }
+        }
     }
 
     /**
@@ -116,7 +155,7 @@ public class ListenWeek {
     public String toString() {
         String result = String.format("%d/%d/%d", weekStart.getMonthValue(), weekStart.getDayOfMonth(), weekStart.getYear());
         if (minutesListened >= 0) {
-            result += " - " + minutesListened + " mins";
+            result += " - " + minutesListened;
         }
         return result;
     }
